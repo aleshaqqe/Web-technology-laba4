@@ -1,0 +1,92 @@
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #f0f4ff, #eaf0ff);
+  color: #222;
+}
+
+/* Контейнер для центрування контенту */
+.container {
+  width: 90%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Шапка сайту */
+.header {
+  background-color: black;
+  color: #fff;
+  padding: 30px 0;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header__title {
+  font-size: 32px;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Основна секція */
+.main {
+  padding: 50px 0;
+}
+
+/* Блок інформації про студента */
+.student__information {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  margin-top: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.student__information:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Кожен пункт інформації */
+.student__information-item {
+  background-color: #f8f9ff;
+  border-left: 4px solid black;
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  font-size: 18px;
+}
+
+/* Footer */
+footer {
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 50px;
+  font-size: 16px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Невелика адаптація під телефони */
+@media (max-width: 600px) {
+  .header__title {
+    font-size: 24px;
+  }
+  .student__information-item {
+    font-size: 16px;
+  }
+}
+
+body{
+  height:100%;
+}
+.wrapper{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+}
+.main{
+  flex-grow: 1;
+}

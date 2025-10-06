@@ -1,0 +1,61 @@
+'use strict';
+
+function square(n){
+  return n*n;
+}
+
+
+function average(num1,num2){
+  return (num1+num2)/2;
+}
+
+
+function welcome(name){
+  console.log(`Вітаю, ${name}`);
+}
+
+
+const student= {
+  name:'Олексій',
+  age:19,
+  grades:[90,80,75,79],
+  Adult:'',
+
+  information: function(){
+    console.log(`Ім'я: ${this.name}\nВік: ${this.age}\nGrades: ${this.grades.join(', ')}`);
+  },
+
+
+  isAdult:function(){
+    if(this.age>18){
+      console.log("Вік більше 18 років")
+      this.Adult=true;
+    }else if(this.age=18){
+      console.log("Вік рівно 18 років.")
+      this.Adult=true;
+    }
+    else if(this.age<18 && this.age>0){
+      console.log("Вік меньше 18 років.")
+      this.Adult=false;
+    }else{
+      return false;
+    }
+  }
+}
+
+//Виведення інформаціїї на сайт
+const div = document.querySelector('.student__information');
+div.innerHTML=`<p class=student__information-item>Ім'я студента: ${student.name}</p>
+<p class=student__information-item>Вік студента: ${student.age}</p>
+<p class=student__information-item>Успішність: ${student.grades.join(', ')}</p>
+
+`
+
+//Виконання тестів
+console.log(square(3));
+console.log(average(5,900));
+welcome('Олексій');
+student.information();
+student.isAdult();
+
+
