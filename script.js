@@ -24,22 +24,27 @@ const student= {
   information: function(){
     console.log(`Ім'я: ${this.name}\nВік: ${this.age}\nGrades: ${this.grades.join(', ')}`);
   },
+  totalGrades: function () {
+    const sum = this.grades.reduce((acc, grade) => acc + grade, 0);
+    console.log(`Сума оцінок: ${sum}`);
+    return sum;
+  },
 
+}
 
-  isAdult:function(){
-    if(this.age>18){
-      console.log("Вік більше 18 років")
-      this.Adult=true;
-    }else if(this.age=18){
-      console.log("Вік рівно 18 років.")
-      this.Adult=true;
-    }
-    else if(this.age<18 && this.age>0){
-      console.log("Вік меньше 18 років.")
-      this.Adult=false;
-    }else{
-      return false;
-    }
+function isAdult(){
+  if(student.age>18){
+    console.log("Вік більше 18 років")
+    student.Adult=true;
+  }else if(student.age=18){
+    console.log("Вік рівно 18 років.")
+    student.Adult=true;
+  }
+  else if(student.age<18 && student.age>0){
+    console.log("Вік меньше 18 років.")
+    student.Adult=false;
+  }else{
+    return false;
   }
 }
 
@@ -48,7 +53,6 @@ const div = document.querySelector('.student__information');
 div.innerHTML=`<p class=student__information-item>Ім'я студента: ${student.name}</p>
 <p class=student__information-item>Вік студента: ${student.age}</p>
 <p class=student__information-item>Успішність: ${student.grades.join(', ')}</p>
-
 `
 
 //Виконання тестів
@@ -56,6 +60,6 @@ console.log(square(3));
 console.log(average(5,900));
 welcome('Олексій');
 student.information();
-student.isAdult();
-
+isAdult();
+student.totalGrades();
 
