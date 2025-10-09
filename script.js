@@ -54,7 +54,23 @@ div.innerHTML=`<p class=student__information-item>Ім'я студента: ${st
 <p class=student__information-item>Вік студента: ${student.age}</p>
 <p class=student__information-item>Успішність: ${student.grades.join(', ')}</p>
 `
+function addGrade() {
+  let temp = Number(prompt('Яку оцінку додаємо?'));
+  if (isNaN(temp)) {
+    temp = 0;
+  }
 
+  // додаємо оцінку в масив
+  student.grades.push(temp);
+  console.log(`Додано нову оцінку: ${temp}`);
+
+  // оновлюємо інформацію на сторінці
+  div.innerHTML = `
+    <p class="student__information-item">Ім'я студента: ${student.name}</p>
+    <p class="student__information-item">Вік студента: ${student.age}</p>
+    <p class="student__information-item">Успішність: ${student.grades.join(', ')}</p>
+  `;
+}
 //Виконання тестів
 console.log(square(3));
 console.log(average(5,900));
